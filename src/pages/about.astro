@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+// Square photo at public/images/me.jpg
+const photo = "/images/me.jpg";
+---
+<Base title="About" description="Ten years on the execution side of sales, marketing and GTM, now building the fixes.">
+  <section class="wrap about">
+    <h1>About</h1>
+    <figure class="photo">
+      <img src={photo} alt="Satiesh Sheriff" width="400" height="400" />
+    </figure>
+    <div class="prose">
+      <p>I'm Satiesh. I live and work in Guyana.</p>
+
+      <p>
+        For about ten years I've been on the execution side of sales, marketing and GTM. Not the strategy deck.
+        The part after the strategy deck. Wiring tools together, setting up campaigns, building lists, and
+        cleaning data until it was safe to upload.
+      </p>
+
+      <p>
+        Back when I worked with agencies, we built prospect lists in Excel. One person scraped Apollo, one
+        crawled LinkedIn, one dug through Top 100 lists, and then it all landed on me and my VLOOKUPs.
+        Dedupe, normalize, fix the websites, remove the exclusions, and ask the eternal question: why is
+        there a space in this email address.
+      </p>
+
+      <p>
+        I was always the guy who volunteered to connect the tools, build the reports and set up the
+        workflows. The guy who knows where the dust is.
+      </p>
+
+      <p>
+        Then AI showed up, and the stuff I used to fix by hand became stuff I could build a fix for. Usually
+        in a day or two. A list that took 5 hours now takes 6 minutes. A CRM change report writes itself
+        every morning. A conference app with no export turned into a spreadsheet by Monday.
+      </p>
+
+      <p>
+        I don't chase company-wide transformations. I look for the rep, the account manager or the exec
+        who keeps losing time to the same chore, and fix that. It's easier to measure, and people actually use it.
+      </p>
+
+      <h2>What I run</h2>
+
+      <p>
+        <strong>A one-person GTM consultancy.</strong> Clay, Day AI, HubSpot, Lemlist, Zoho, Salesforce,
+        Instantly, Apify, and whatever the client already has. I'm a Day AI partner, so weigh that when
+        I say nice things about Day AI.
+      </p>
+
+      <p>
+        <strong>Remote Guyana.</strong> I place people from Guyana in remote roles at US companies. If you'd
+        asked me years ago whether I wanted to lead a team, I'd have said no way. It started with 3 people
+        for one client. They crushed it. Now it's 18.
+      </p>
+
+      <h2>Off the clock</h2>
+
+      <p>
+        I once bought the entire Shaun T fitness package and nearly broke a foot. What actually worked was
+        walking 15 to 20 minutes after every meal. I think about that a lot when someone wants to buy
+        another tool.
+      </p>
+    </div>
+
+    <div class="note-cta">
+      If this is the kind of thing you want fixed at your company, not just read about,
+      <a href="mailto:satiesh@remoteguyana.com">send me a note</a>.
+    </div>
+  </section>
+</Base>
+<style>
+  .about { padding-top: 4rem; }
+  .about h1 { margin-bottom: 2rem; }
+  .photo { float: right; width: 15rem; margin: 0.3rem 0 1.5rem 2rem; }
+  .photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 2px; filter: saturate(0.92); }
+  .prose h2 { margin: 2.4rem 0 1rem; font-size: 1.45rem; clear: both; }
+  @media (max-width: 640px) { .photo { float: none; width: 12rem; margin: 0 0 1.5rem; } }
+</style>

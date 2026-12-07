@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("thoughts", ({ data }) => !data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const hasCta = (post.body ?? "").includes("DM me");
+---
+<Base title={d.title} description={d.description}>
+  <article class="wrap post">
+    <p class="meta">
+      {d.date && fmt(d.date)}{d.series && <span>{d.date && " · "}{d.series} #{d.seriesNumber}</span>}
+    </p>
+    <h1>{d.title}</h1>
+    <div class="prose"><Content /></div>
+    {!hasCta && (
+      <div class="note-cta">
+        If this is the kind of thing you want fixed at your company, not just read about,
+        <a href="mailto:satiesh@remoteguyana.com">send me a note</a>.
+      </div>
+    )}
+    <p class="back meta"><a href="/thoughts">← All thoughts</a></p>
+  </article>
+</Base>
+<style>
+  .post { padding-top: 4rem; }
+  .post h1 { margin: 0.4rem 0 2rem; }
+  .back { margin-top: 3rem; }
+</style>

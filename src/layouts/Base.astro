@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+interface Props { title?: string; description?: string; wide?: boolean }
+const { title, description = "Small fixes for the people doing the work in sales, marketing and GTM.", wide = false } = Astro.props;
+const fullTitle = title ? `${title} · Satiesh Sheriff` : "Satiesh Sheriff";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/thoughts", label: "Thoughts" },
+  { href: "/work", label: "Work" },
+  { href: "/clients", label: "Clients" },
+  { href: "/about", label: "About" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-head">
+      <div class={wide ? "wide inner" : "wrap inner"}>
+        <a class="wordmark" href="/">Satiesh Sheriff</a>
+        <nav class="nav" aria-label="Main">
+          {links.map((l) => (
+            <a href={l.href} aria-current={path.startsWith(l.href) ? "page" : undefined}>{l.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class={wide ? "wide inner" : "wrap inner"}>
+        <span>Written and built from Guyana.</span>
+        <span><a href="mailto:satiesh@remoteguyana.com">Email</a> · <a href="https://www.linkedin.com/in/satieshsheriff/">LinkedIn</a> · <a href="https://github.com/satiesh-sheriff">GitHub</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

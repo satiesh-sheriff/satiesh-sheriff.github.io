@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import { buildGraph, type Item } from "../../lib-graph";
+
+export function getStaticPaths() {
+  const { items } = buildGraph();
+  return items.map((it) => ({ params: { id: it.id }, props: { it } }));
+}
+
+const { it } = Astro.props as { it: Item };
+const { items } = buildGraph();
+// Related: other fixes sharing the most problems, then tools
+const score = (o: Item) =>
+  o.problems.filter((p) => it.problems.includes(p)).length * 2 +
+  o.tools.filter((t) => it.tools.includes(t)).length;
+const related = items
+  .filter((o) => o.id !== it.id)
+  .map((o) => ({ o, s: score(o) }))
+  .filter((x) => x.s > 0)
+  .sort((a, b) => b.s - a.s)
+  .slice(0, 3)
+  .map((x) => x.o);
+---
+<Base title={it.title} description={it.headline}>
+  <article class="wrap story">
+    <p class="label"><a href="/work">Work</a> · {it.client}{it.when && ` · ${it.when}`}</p>
+    <h1>{it.title}</h1>
+    <p class="headline">{it.headline}</p>
+    {it.result && <p class="result">{it.result}</p>}
+
+    <section>
+      <h2>The problem</h2>
+      <p>{it.problem}</p>
+    </section>
+
+    {it.before && (
+      <section>
+        <h2>Before</h2>
+        <p>{it.before}</p>
+      </section>
+    )}
+
+    <section>
+      <h2>What I did</h2>
+      {it.did.length === 1 ? <p>{it.did[0]}</p> : (
+        <ol>{it.did.map((d) => <li>{d}</li>)}</ol>
+      )}
+    </section>
+
+    <section>
+      <h2>After</h2>
+      <p>{it.after}</p>
+    </section>
+
+    {it.why && (
+      <section>
+        <h2>What made it work</h2>
+        <p>{it.why}</p>
+      </section>
+    )}
+
+    {it.open && (
+      <section>
+        <h2>Still open</h2>
+        <p>{it.open}</p>
+      </section>
+    )}
+
+    <dl class="facts">
+      <div><dt>Problem</dt><dd>{it.problems.join(", ")}</dd></div>
+      <div><dt>Helped</dt><dd>{it.who.join(", ")}</dd></div>
+      <div><dt>Industry</dt><dd>{it.industry.join(", ")}</dd></div>
+      <div><dt>Tools</dt><dd>{it.tools.join(", ")}</dd></div>
+    </dl>
+
+    <p class="note-cta">If this is the kind of thing you want fixed at your company, not just read about, send me a note.</p>
+
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Similar fixes</h2>
+        <ul>
+          {related.map((o) => (
+            <li><a href={`/work/${o.id}`}>{o.title}</a><span class="meta"> · {o.headline}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .story { padding-top: 3.5rem; padding-bottom: 2rem; max-width: 40rem; }
+  .story .label a { color: inherit; }
+  h1 { margin: 0.4rem 0 0.8rem; }
+  .headline { font-size: 1.25rem; color: var(--ink-2); margin: 0 0 0.6rem; }
+  .result { font-family: var(--display); color: var(--green); font-size: 1.5rem; margin: 0 0 1.5rem; }
+  section { margin-top: 1.8rem; }
+  section h2 { font-family: var(--ui); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rust); margin: 0 0 0.4rem; font-weight: 600; }
+  section p, section li { font-size: 1.12rem; line-height: 1.6; }
+  section p { margin: 0; }
+  ol { padding-left: 1.3rem; margin: 0; }
+  ol li { margin-bottom: 0.4rem; }
+  .facts { margin: 2.5rem 0 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: 0.4rem; font-family: var(--ui); font-size: 0.92rem; }
+  .facts div { display: grid; grid-template-columns: 6rem 1fr; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; color: var(--ink-2); }
+  .related ul { list-style: none; padding: 0; margin: 0; }
+  .related li { padding: 0.6rem 0; border-bottom: 1px dotted var(--rule); font-size: 1.02rem; }
+  .related a { color: var(--ink); }
+</style>

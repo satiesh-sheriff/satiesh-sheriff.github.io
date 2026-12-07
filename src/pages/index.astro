@@ -1,0 +1,157 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("thoughts", ({ data }) => !data.draft))
+  .filter((p) => p.data.date)
+  .sort((a, b) => b.data.date!.getTime() - a.data.date!.getTime())
+  .slice(0, 4);
+
+const fixes = [
+  {
+    id: "hospital-exec-matcher",
+    number: "5 hrs → 6 min",
+    problem: "A sales team needed to know which hospital executive would sign off on each new job opening. A person was looking it up by hand, one hospital at a time.",
+    fix: "Now a system reads the job ad, finds the right executive and drops them into the CRM.",
+    who: "Healthcare AI company",
+  },
+  {
+    id: "microresort-qualifier",
+    number: "7,193 → 537",
+    problem: "The ideal customer was a small vacation-rental operator. No list of them exists anywhere.",
+    fix: "Started with 7,193 lodging businesses and used a few AI checks to keep the 537 worth calling. Cheap checks first, so most rows cost almost nothing.",
+    who: "Vacation-rental software company",
+  },
+  {
+    id: "attendee-list-builder",
+    number: "839",
+    problem: "The team was flying to a conference. The attendee app had no download button.",
+    fix: "839 phone screenshots, turned into a clean list with emails. Sales picked who to meet before the flight.",
+    who: "Ad-tech company",
+  },
+  {
+    id: "campaign-collision",
+    number: "27",
+    problem: "Prospects at the same company were getting emails from two different salespeople. It looked sloppy.",
+    fix: "Found the cause (companies that share a website) and fixed how leads get assigned. One company, one rep.",
+    who: "Chemical distributor",
+  },
+  {
+    id: "job-board-signal",
+    number: "~120",
+    problem: "A founder sells software that takes orders automatically. Who needs it right now?",
+    fix: "Companies hiring someone to type in orders by hand. Searched 39 job boards and found about 120 of them.",
+    who: "B2B software founder",
+  },
+];
+
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+---
+<Base>
+  <section class="wrap hero">
+    <h1>I fix the small stuff that eats a sales team's week.</h1>
+    <div class="lede">
+      <p>
+        Every sales team has them. The list someone builds by hand every Monday.
+        The CRM nobody trusts. The report that takes half a day. The leads that land with the wrong person.
+      </p>
+      <p>
+        I spent ten years doing that work myself: connecting the tools, running the email campaigns,
+        cleaning the data. Now I use AI to build small fixes that do it instead, usually in days, not months.
+      </p>
+      <p>
+        No big rollout. I pick one person's chore, fix it, and check whether they got their time back.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <hr class="rule" />
+    <p class="label">A few fixes, before and after</p>
+    <ol class="ledger">
+      {fixes.map((f) => (
+        <li>
+          <span class="num">{f.number}</span>
+          <div>
+            <p class="prob">{f.problem}</p>
+            <p>{f.fix} <a class="read" href={`/work/${f.id}`}>The full story →</a></p>
+            <p class="meta">{f.who}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="more"><a href="/work">See all 50 fixes →</a> <span class="meta">Start from the problem you have and see what I did about it.</span></p>
+  </section>
+
+  <section class="wrap">
+    <hr class="rule" />
+    <p class="label">Two things I run</p>
+    <div class="two">
+      <div>
+        <h2>A one-person sales ops shop</h2>
+        <p>
+          I build lead lists nobody else has, set up email campaigns, clean up CRMs and add AI helpers
+          that save your team time. I work in the tools you probably already pay for: HubSpot, Salesforce,
+          Clay, Lemlist, Day AI and more. I'm a Day AI partner, so weigh my opinions on it accordingly.
+        </p>
+      </div>
+      <div>
+        <h2>Remote Guyana</h2>
+        <p>
+          I place people from Guyana in remote roles at US companies: operations, sales support and data work.
+          It started with 3 people for one client. They did great work, so it grew to 12, then 6 more.
+          There is serious talent here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <hr class="rule" />
+    <p class="label">Recent thoughts</p>
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/thoughts/${p.id}`}>{p.data.series ? `${p.data.series} #${p.data.seriesNumber}: ` : ""}{p.data.title}</a>
+          <span class="meta">{fmt(p.data.date!)}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a href="/thoughts">Everything I've written →</a></p>
+
+    <div class="note-cta">
+      If this is the kind of thing you want fixed at your company, not just read about,
+      <a href="mailto:satiesh@remoteguyana.com">send me a note</a>.
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 4.5rem; }
+  .hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 6vw, 3.4rem); }
+  .lede { margin-top: 1.8rem; color: var(--ink-2); font-size: 1.22rem; }
+  .lede p { margin: 0 0 1em; }
+  .ledger { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .ledger li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+  .ledger li:last-child { border-bottom: 0; }
+  .ledger p { margin: 0; }
+  .ledger .meta { margin-top: 0.3rem; }
+  .ledger .prob { color: var(--ink-2); margin-bottom: 0.35rem; }
+  .ledger .read { font-family: var(--ui); font-size: 0.9rem; color: var(--rust); text-decoration: none; white-space: nowrap; }
+  .ledger .read:hover { text-decoration: underline; }
+  .num { font-family: var(--display); font-size: 1.35rem; color: var(--green); line-height: 1.3; }
+  .more { margin-top: 1.2rem; font-family: var(--ui); font-size: 0.98rem; }
+  .more .meta { display: block; margin-top: 0.2rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 1rem; }
+  .two h2 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+  .two p { margin: 0; font-size: 1.05rem; color: var(--ink-2); }
+  .post-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .post-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px dotted var(--rule); align-items: baseline; }
+  .post-list a { text-decoration: none; }
+  .post-list .meta { white-space: nowrap; font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .ledger li { grid-template-columns: 1fr; gap: 0.3rem; }
+    .two { grid-template-columns: 1fr; gap: 2rem; }
+    .post-list li { flex-direction: column; gap: 0.1rem; }
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+// Clients are described, not named. Add a `name` (and get the client's OK) to show one.
+const clients = [
+  {
+    kind: "A vacation-rental management company",
+    span: "2025 to now",
+    did: "Found small operators nobody had a list of: micro-resorts, small property managers, STR cleaners and permit holders. Qualified them with chains of AI checks and handed reps call-ready batches. Fourteen batches and counting.",
+    tools: "Clay, Claygent, Openmart, Apify, Salesforce",
+  },
+  {
+    kind: "A B2B ad-tech company",
+    span: "2025 to now",
+    did: "CRM audit and cleanup, duplicate merges, the conference-attendee pipeline, a daily CRM change report, deal reminders and a deal review brief for leadership.",
+    tools: "Zoho, Clay, Nanonets, Claude",
+  },
+  {
+    kind: "A healthcare AI company",
+    span: "2025 to 2026",
+    did: "The hiring-signal workflow that matches hospital openings to the right execs, an evergreen hospital campaign, renewal and EBR workflows, and lookalike accounts.",
+    tools: "Clay, HubSpot, Ocean.io",
+  },
+  {
+    kind: "A chemical distributor",
+    span: "2026",
+    did: "Multichannel campaigns rebuilt after a sequencer outage, a solvent-buyer list, the fix for one company landing in two reps' campaigns, weekly hit lists, SOPs, and a safety-sheet cleanup.",
+    tools: "Lemlist, HubSpot, Clay, Python",
+  },
+  {
+    kind: "A lead buyer in insurance and home improvement",
+    span: "2025 to 2026",
+    did: "Found lead-gen vendors through the Facebook Ads Library, filtered agency lists, loaded campaigns in their CRM.",
+    tools: "Apify, Clay, Close",
+  },
+  {
+    kind: "A B2B ordering-software company",
+    span: "2026",
+    did: "Mapped the founder's outbound setup, built campaigns, and the lists behind them: food distributors, independent pharmacies, and companies hiring people to key in purchase orders.",
+    tools: "Apify, Google Maps, Clay, Lemlist",
+  },
+  {
+    kind: "Two Shopify app companies, through a GTM agency partner",
+    span: "2025",
+    did: "Install and website-visit triggers into routed cold email, closed-lost re-engagement, and the sending setup: 85 domains, 255 mailboxes.",
+    tools: "Storeleads, Clay, Instantly, SmartLead, Salesforce",
+  },
+  {
+    kind: "An AI marketing-tech company",
+    span: "2025",
+    did: "Job-change signals into Salesforce, and tracking down where 120,000 API calls a day were coming from.",
+    tools: "Clay, Salesforce",
+  },
+];
+---
+<Base title="Clients" description="Who I've built for, described rather than named.">
+  <section class="wrap head">
+    <h1>Clients</h1>
+    <p class="intro">
+      I describe clients instead of naming them. Most of this work touches their CRM and their customers,
+      and that's theirs to talk about.
+    </p>
+  </section>
+  <section class="wrap">
+    {clients.map((c) => (
+      <article class="client">
+        <div class="top"><h2>{c.kind}</h2><span class="meta">{c.span}</span></div>
+        <p>{c.did}</p>
+        <p class="meta">{c.tools}</p>
+      </article>
+    ))}
+    <article class="client">
+      <div class="top"><h2>US companies hiring through Remote Guyana</h2><span class="meta">ongoing</span></div>
+      <p>Remote staff from Guyana in ops, sales, CRM cleanup and Clay roles. Started with 3 people for one client, now 18.</p>
+    </article>
+    <div class="note-cta">
+      If this is the kind of thing you want fixed at your company, not just read about,
+      <a href="mailto:satiesh@remoteguyana.com">send me a note</a>.
+    </div>
+  </section>
+</Base>
+<style>
+  .head { padding-top: 4rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+  .intro { color: var(--ink-2); margin: 0.8rem 0 0; }
+  .client { padding: 1.6rem 0; border-bottom: 1px solid var(--rule); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .client h2 { font-size: 1.3rem; }
+  .client p { margin: 0.5rem 0 0; }
+  .client .meta { white-space: nowrap; }
+  .client p.meta { white-space: normal; }
+  @media (max-width: 560px) { .top { flex-direction: column; gap: 0.1rem; } }
+</style>

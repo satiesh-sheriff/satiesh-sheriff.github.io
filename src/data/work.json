@@ -1,0 +1,1450 @@
+{
+  "_readme": "One entry per piece of work. Tags become nodes in the graph on /work, and every item links to its tags. Tag types: tool, problem, industry, who (who it helped). Clients are described, never named. Add a new item and it shows up on the next build.",
+  "items": [
+    {
+      "id": "microresort-qualifier",
+      "title": "Finding small resort owners nobody had a list of",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A vacation-rental management company",
+      "headline": "Turned 7,193 random lodging businesses into 537 worth calling, and the first list hit a 45% connect rate.",
+      "problem": "The client signs vacation-rental owners onto its platform. Big property managers already had salespeople. Single-home owners came in through ads. The owners in between, with 2 to 30 cabins, cottages or villas, were worth a lot (one deal is up to 30 listings) but no database lists them.",
+      "before": "A rep searched Google Maps and read each website by hand, 5 to 10 minutes a business. Historically the company spent about $1,500 to $2,000 in marketing to win one listing.",
+      "did": [
+        "Pulled 2,000 to 3,000 lodging businesses at a time from a local-business database.",
+        "Asked AI three questions in a row, each only if the last one passed: is this a multi-unit vacation rental, can guests book individual units, and how many units are there.",
+        "Scored the ones that passed by how much booking software they already used. Owners still on pen and paper signed faster.",
+        "Found a contact on their own website first, then a backup email, and wrote a two-line summary for the rep."
+      ],
+      "after": "Reps get a call-ready batch: unit count, booking setup, software, a contact, the time zone and a short brief. 92.5% of businesses are ruled out by the first cheap check, so the expensive research only runs on the few that matter.",
+      "why": "Cheap questions first, expensive ones last. And letting the AI answer \"I don't know\", which never passes, so dead websites cost almost nothing.",
+      "open": "Some owners wanted features the client didn't offer yet, and conversion depended more on how reps ran calls than on the list.",
+      "result": "7,193 → 537",
+      "tools": [
+        "Clay",
+        "Claygent",
+        "Openmart",
+        "BuiltWith",
+        "Salesforce"
+      ],
+      "problems": [
+        "No list exists",
+        "Sorting good leads from bad",
+        "Runaway tool costs"
+      ],
+      "industry": [
+        "Vacation rentals"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "str-operator-finder",
+      "title": "Finding the business behind an Airbnb listing",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A vacation-rental management company",
+      "headline": "Airbnb and VRBO hide who the host is. Found a way to group listings by owner anyway, which fed a 4,700-business mail campaign.",
+      "problem": "The client wanted small property managers: people running a handful to a hundred-odd rentals. You can see their listings on Airbnb and VRBO, but not who runs them. VRBO leaves the host field blank, and people-data tools had almost nothing on these owners.",
+      "before": "No list. The client's paid rental-data tool charged a credit per host, and you only found out if there was any contact info after paying.",
+      "did": [
+        "Scraped listings city by city and kept hosts who appear on two or more listings. One listing is usually an owner; several is usually a manager.",
+        "Built each host's profile link from their ID (Jacksonville alone gave 599).",
+        "Noticed the Airbnb data carries the matching VRBO listing number, so the same rental could be found on both sites.",
+        "Grouped VRBO listings by a number hidden in their photo links, then kept groups with 50+ reviews or a brand name in the title, and used AI to pull the company name from the title."
+      ],
+      "after": "A way to go from \"a pile of listings\" to \"these are the businesses running them\", plus a plan to check free profiles before spending paid credits.",
+      "why": "Using the platforms' own IDs instead of guessing from addresses or photos, and counting listings per host before paying for any lookup.",
+      "open": "Two scraping tools broke along the way. Later I found the photo-link number is likely just a storage folder, so a group needs a second clue (like a shared brand) before you trust it.",
+      "result": "4,700 businesses mailed",
+      "tools": [
+        "Apify",
+        "Clay",
+        "Python"
+      ],
+      "problems": [
+        "No list exists",
+        "Scraping dead ends"
+      ],
+      "industry": [
+        "Vacation rentals"
+      ],
+      "who": [
+        "Sales reps",
+        "Marketing"
+      ]
+    },
+    {
+      "id": "hospital-exec-matcher",
+      "title": "Matching hospital job ads to the right executive",
+      "kind": "repo",
+      "when": "2025",
+      "client": "A healthcare AI company",
+      "headline": "A list that took 5 hours to build now takes 6 minutes, across more than 1,000 hospitals.",
+      "problem": "The client sells software that supports patient advocates and case managers. A hospital hiring for those roles is a good moment to call, but you need the executive who owns that hire. On LinkedIn, those executives list the parent health system and one location, even when they cover 3 to 5 hospitals.",
+      "before": "Someone cross-referenced job posts, LinkedIn profiles and hospital locations by hand. About 5 hours per list.",
+      "did": [
+        "Start with a list of hospitals and their locations; look up each website and LinkedIn page.",
+        "Pull live job openings and keep only the roles that matter.",
+        "Ask AI who those roles usually report to, then find people with those titles at that health system, in that city.",
+        "Check each person is within commuting distance of the hospital, not at headquarters 800 miles away.",
+        "Have AI read vague profiles and match one executive to every hospital they cover. Then find emails and push contacts into the CRM."
+      ],
+      "after": "Six minutes per list. Built once, reused for every new batch.",
+      "why": "Starting from a live job opening, so every executive found has a reason to care right now, and letting one person match several hospitals instead of forcing one.",
+      "result": "5 hours → 6 minutes",
+      "tools": [
+        "Clay",
+        "Claygent",
+        "HubSpot"
+      ],
+      "problems": [
+        "Hiring as a buying signal",
+        "Hours of manual checking"
+      ],
+      "industry": [
+        "Healthcare"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "shopify-signal-campaigns",
+      "title": "Emailing Shopify stores at the right moment",
+      "kind": "repo",
+      "when": "2025",
+      "client": "Two Shopify app companies, through a GTM agency partner",
+      "headline": "Built outreach that fires when a store installs a related app, a competitor, or visits the website. Sending setup: 85 domains, 255 mailboxes.",
+      "problem": "These companies sell apps to Shopify stores. The best time to reach a store is right after it changes its tools. A data provider sees those changes every week, but nobody was acting on them in an organised way. One client's previous agency was leaving; the other had several signals and no rule for which campaign a lead should get.",
+      "before": "Outreach lived with the old agency. Big stores got the same automated emails as small ones. Known customers weren't checked before emailing.",
+      "did": [
+        "Set up 85 sending domains and 255 mailboxes and started warming them up in week one.",
+        "Created a weekly feed per monitored app (about 22) that drops new installs into a table.",
+        "Before any paid lookup: skip stores already in the CRM, on an exclusion list, or already targeted.",
+        "Send stores with over 40,000 monthly visits to a salesperson instead of automation.",
+        "For the page-builder client, a router that picks one campaign per lead based on its strongest signal."
+      ],
+      "after": "The client owns the whole setup. New installs are picked up weekly, big accounts get a human, and closed-lost deals get a re-engagement campaign.",
+      "why": "Building one app's flow end to end, then copying it, so a mistake got fixed once instead of 20 times. And free checks before paid ones.",
+      "result": "85 domains, 255 mailboxes",
+      "tools": [
+        "Storeleads",
+        "Clay",
+        "Instantly",
+        "Salesforce",
+        "SmartLead"
+      ],
+      "problems": [
+        "Reaching out at the right moment",
+        "Right lead, right campaign"
+      ],
+      "industry": [
+        "Ecommerce apps"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "attendee-list-builder",
+      "title": "Getting a list out of a conference app that won't export",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "839 phone screenshots turned into a clean list sales could plan meetings from.",
+      "problem": "The sales team goes to 5 or 6 industry events a year. A week before each, the event app shows thousands of attendees: the best prospect list of the year. But the app had no export and no website version, so there was nothing to download.",
+      "before": "Reps scrolled the app and remembered names.",
+      "did": [
+        "Screenshotted every page of the attendee list on a phone over a weekend.",
+        "Ran the screenshots through a text-reading tool set up to pull out name, company and title.",
+        "Fixed the 1 in 5 rows where fields landed in the wrong place, then wrote a script that does that first pass automatically.",
+        "Found work emails and LinkedIn profiles for the cleaned list."
+      ],
+      "after": "A shared sheet sales used to choose who to meet before the event, then contacts ready for follow-up. Reused for the next events.",
+      "why": "Not fighting the app. Screenshots are what any attendee can see. And cleaning the list before paying to enrich it.",
+      "result": "839 screenshots → 1 list",
+      "tools": [
+        "Nanonets",
+        "Python",
+        "Clay"
+      ],
+      "problems": [
+        "No list exists",
+        "Cleaning messy data"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales reps",
+        "Marketing"
+      ]
+    },
+    {
+      "id": "ads-to-lead-intel",
+      "title": "Finding lead sellers through Facebook ads",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A lead buyer in insurance and home improvement",
+      "headline": "Went through thousands of Facebook ads to find the small companies quietly selling leads. Found 6 worth contacting.",
+      "problem": "The client buys leads and wanted more suppliers. Searching Google found the obvious ones. The rest run Facebook ads under names that don't match any company, often owned by one person.",
+      "before": "Googling, and guessing who owns a website.",
+      "did": [
+        "Pulled ads from Facebook's public ad library: about 10,000 for one keyword, then 50+ keywords.",
+        "Cut that down to unique advertisers, and removed the actual insurance companies.",
+        "Followed each ad to its landing page and read the small print and privacy page to find the real owner.",
+        "Sorted what's left into lead sellers and direct buyers, in two workbooks."
+      ],
+      "after": "A repeatable weekly process instead of a one-off search.",
+      "why": "The legal footer and privacy page usually name the company the ad doesn't.",
+      "result": "6 lead sellers found",
+      "tools": [
+        "Apify",
+        "Meta Ads Library",
+        "Python",
+        "Claude"
+      ],
+      "problems": [
+        "No list exists",
+        "Finding who owns a business"
+      ],
+      "industry": [
+        "Insurance leads"
+      ],
+      "who": [
+        "Founders"
+      ]
+    },
+    {
+      "id": "industrial-ceo-pages",
+      "title": "A personal web page for every CEO we email",
+      "kind": "repo",
+      "when": "2026",
+      "client": "An outbound campaign to industrial companies",
+      "headline": "Each CEO gets a short page written about their company, so the email link proves someone did the homework.",
+      "problem": "Cold emails to CEOs all look the same. A link to a generic website doesn't help.",
+      "did": [
+        "Researched each company in Clay.",
+        "Generated a simple one-page site per CEO from that research."
+      ],
+      "after": "Outreach with a link that's actually about them.",
+      "tools": [
+        "Clay",
+        "HTML"
+      ],
+      "problems": [
+        "Personal outreach at volume"
+      ],
+      "industry": [
+        "Manufacturing"
+      ],
+      "who": [
+        "Founders"
+      ]
+    },
+    {
+      "id": "comment-radar",
+      "title": "A faster morning LinkedIn routine",
+      "kind": "repo",
+      "when": "2026",
+      "client": "Me",
+      "headline": "Collects the posts worth commenting on, with working links, so the routine takes minutes instead of a scroll.",
+      "problem": "Commenting on the right posts every morning is useful, and scrolling to find them eats the morning.",
+      "did": [
+        "A small script that gathers feed posts and fixes the links so each one opens directly."
+      ],
+      "after": "A short list each morning, ready to go.",
+      "tools": [
+        "Python",
+        "LinkedIn"
+      ],
+      "problems": [
+        "My own busywork"
+      ],
+      "industry": [
+        "Remote Guyana"
+      ],
+      "who": [
+        "Me"
+      ]
+    },
+    {
+      "id": "revops-ai-team",
+      "title": "AI assistants that do the daily admin",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "A few AI \"employees\" with one job each: review the day's work, track the pipeline, report back.",
+      "problem": "Managers spend time checking what got done and where deals stand. Most of that is reading and summarising.",
+      "did": [
+        "Set up AI assistants that run on a schedule, each with a single job.",
+        "They read the work, write a short report into Notion, and flag what needs a human."
+      ],
+      "after": "A daily summary is waiting, instead of someone building it.",
+      "tools": [
+        "Claude",
+        "GitHub Actions",
+        "Notion"
+      ],
+      "problems": [
+        "Knowing where deals stand",
+        "AI assistants"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "web-lead-triage",
+      "title": "Sorting website leads automatically",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "Every form fill gets checked, scored and sent to the right place without someone reading each one.",
+      "problem": "Inbound leads were mixed: real buyers, students, vendors, spam. Someone had to read every one.",
+      "did": [
+        "A script that reads each new lead, checks the company, scores it and routes it."
+      ],
+      "after": "Good leads reach a rep faster and junk doesn't.",
+      "tools": [
+        "Python",
+        "Zoho",
+        "Claude"
+      ],
+      "problems": [
+        "Getting leads to the right rep"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "deal-reminders",
+      "title": "Reminders for deals that went quiet",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "Reps get a nudge about stale deals before the weekly meeting does it in front of everyone.",
+      "problem": "Deals stall quietly. Nobody notices until the pipeline review.",
+      "did": [
+        "Checks the CRM for deals with no recent activity and sends each owner a reminder."
+      ],
+      "after": "Follow-ups happen earlier.",
+      "tools": [
+        "Zoho",
+        "Python"
+      ],
+      "problems": [
+        "Deals going quiet"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "deal-review-brief",
+      "title": "A one-page deal brief for the head of sales",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "Shows only the deals that need the leader's help, so the meeting is about those.",
+      "problem": "Weekly deal reviews spend most of their time catching one person up on things the team already knows.",
+      "did": [
+        "AI reads the deals and writes a short brief: what moved, what's stuck, where the leader can help."
+      ],
+      "after": "The leader walks in already briefed.",
+      "tools": [
+        "Claude",
+        "Zoho"
+      ],
+      "problems": [
+        "Knowing where deals stand",
+        "Status meetings"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "crm-change-report",
+      "title": "What changed in the CRM yesterday",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "One morning message: new deals, stage changes, things that slipped.",
+      "problem": "Nobody has time to dig through the CRM to see what changed.",
+      "did": [
+        "A daily report that compares today with yesterday and sends the differences."
+      ],
+      "after": "Leadership knows what moved without asking.",
+      "tools": [
+        "Zoho",
+        "Python"
+      ],
+      "problems": [
+        "Knowing where deals stand"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "crm-hygiene",
+      "title": "A health check for CRM data",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "Finds duplicates, empty fields and broken records before they end up in a report someone trusts.",
+      "problem": "Messy data makes every report wrong in a way nobody can see.",
+      "did": [
+        "Regular checks that list duplicates and missing information so they can be fixed."
+      ],
+      "after": "Problems get caught on a schedule, not by accident.",
+      "tools": [
+        "Zoho",
+        "Python"
+      ],
+      "problems": [
+        "Messy CRM data",
+        "Duplicates"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales ops"
+      ]
+    },
+    {
+      "id": "food-distributor-finder",
+      "title": "A list of every US food distributor",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ordering-software company",
+      "headline": "Built a nationwide list of food distributors from Google Maps, sorted by how well they fit.",
+      "problem": "The client sells ordering software to food distributors. No clean list of them exists.",
+      "did": [
+        "Searched Google Maps state by state with a grid of search terms.",
+        "Ran the scrape in a supervised setup so it could restart safely.",
+        "Sorted results into fit tiers and flagged which already sell online."
+      ],
+      "after": "A ranked list the founder could start on.",
+      "tools": [
+        "Google Maps",
+        "Docker",
+        "Python"
+      ],
+      "problems": [
+        "No list exists",
+        "Sorting good leads from bad"
+      ],
+      "industry": [
+        "Food distribution"
+      ],
+      "who": [
+        "Founders"
+      ]
+    },
+    {
+      "id": "maps-runner",
+      "title": "Big Google Maps pulls without a big bill",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ordering-software company",
+      "headline": "State-by-state map searches with a spending cap and duplicate removal built in.",
+      "problem": "Large scrapes can quietly cost far more than planned, and overlap creates duplicates.",
+      "did": [
+        "Runs each state separately, stops at a set budget, and removes duplicates between runs."
+      ],
+      "after": "Predictable costs and a cleaner list.",
+      "tools": [
+        "Apify",
+        "Google Maps",
+        "Python"
+      ],
+      "problems": [
+        "Runaway tool costs",
+        "Duplicates"
+      ],
+      "industry": [
+        "Food distribution"
+      ],
+      "who": [
+        "Founders"
+      ]
+    },
+    {
+      "id": "site-tech-check",
+      "title": "Reading a company's website for buying clues",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ordering-software company",
+      "headline": "Visits each website and spots online stores, ordering portals and mentions of order systems.",
+      "problem": "Whether a distributor already takes orders online changes the whole sales pitch, and checking by hand is slow.",
+      "did": [
+        "A script that visits each site and looks for the platforms and phrases that give it away."
+      ],
+      "after": "Every company on the list comes tagged before a rep looks at it.",
+      "tools": [
+        "Python"
+      ],
+      "problems": [
+        "Clues from a company's website",
+        "Sorting good leads from bad"
+      ],
+      "industry": [
+        "Food distribution"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "pharmacy-finder",
+      "title": "Finding pharmacies by the software they run",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A B2B ordering-software company",
+      "headline": "Spotted which independent pharmacies use a specific pharmacy system from the refill links on their websites, then found the owner.",
+      "problem": "The pitch only works for pharmacies on one particular system. Nothing public says who uses what.",
+      "did": [
+        "Checked pharmacy websites for refill links that point to that system.",
+        "Pulled candidate pharmacies from the national provider registry.",
+        "Read team pages to find owner, CEO and pharmacist names."
+      ],
+      "after": "A short list of pharmacies that fit, with a named person at each.",
+      "why": "The refill button on a pharmacy's website gives away the software behind it.",
+      "tools": [
+        "Python",
+        "NPPES"
+      ],
+      "problems": [
+        "Clues from a company's website",
+        "No list exists"
+      ],
+      "industry": [
+        "Pharmacy"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "directory-scrapers",
+      "title": "Turning industry directories into clean lists",
+      "kind": "repo",
+      "when": "2026",
+      "client": "Several list-building projects",
+      "headline": "Professional and foodservice directories, scraped into spreadsheets a sales team can use.",
+      "problem": "Good lists often sit inside directory websites with no download button.",
+      "did": [
+        "Browser scripts that page through each directory and save every entry."
+      ],
+      "after": "A clean list in an afternoon instead of copy and paste for a week.",
+      "tools": [
+        "Playwright",
+        "Python"
+      ],
+      "problems": [
+        "No list exists"
+      ],
+      "industry": [
+        "Food distribution",
+        "Professional services"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "gazette-pulse",
+      "title": "Making Guyana's official gazette searchable",
+      "kind": "repo",
+      "when": "2026",
+      "client": "Remote Guyana (my own project)",
+      "headline": "89 gazette issues read by AI into a database of new companies, property transfers and mortgages. 764 companies in the first pass.",
+      "problem": "The government gazette lists new companies and property deals, but as scanned PDFs nobody can search.",
+      "did": [
+        "Downloaded two years of issues.",
+        "Read scanned pages with text recognition, then used AI to pull out the company and property details.",
+        "Stored everything in a database."
+      ],
+      "after": "A searchable record of who's starting businesses and buying property in Guyana.",
+      "open": "The last extraction step paused when the AI account ran out of credit.",
+      "result": "89 issues, 764 companies",
+      "tools": [
+        "OCR",
+        "Claude",
+        "Supabase",
+        "Python"
+      ],
+      "problems": [
+        "Data stuck in PDFs"
+      ],
+      "industry": [
+        "Guyana"
+      ],
+      "who": [
+        "Me"
+      ]
+    },
+    {
+      "id": "sds-parser",
+      "title": "Reading chemical safety sheets automatically",
+      "kind": "repo",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "Pulls product details out of safety data sheets from dozens of suppliers, each with its own layout. Open source.",
+      "problem": "Every chemical comes with a safety sheet, every supplier formats it differently, and someone was typing the details into a system.",
+      "did": [
+        "Rules that find each section and field across many layouts, with no AI needed.",
+        "Handles PDFs, Word files and scanned pages."
+      ],
+      "after": "Details come out as structured data instead of being retyped.",
+      "tools": [
+        "Python",
+        "OCR"
+      ],
+      "problems": [
+        "Data stuck in PDFs"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Operations"
+      ]
+    },
+    {
+      "id": "content-machine",
+      "title": "A writing setup that sounds like me",
+      "kind": "repo",
+      "when": "2026",
+      "client": "Me",
+      "headline": "Reads my work notes, interviews me for details, drafts in my voice, and has AI critics pick it apart before I post.",
+      "problem": "Writing regularly while running two businesses doesn't happen on its own.",
+      "did": [
+        "Pulls ideas from my daily work log and from Reddit threads where people describe problems I fix.",
+        "Asks me questions to get the real details.",
+        "Drafts in my style, then runs it past a panel of AI reviewers."
+      ],
+      "after": "Most of the posts on this site came through it.",
+      "tools": [
+        "Claude",
+        "Notion",
+        "Reddit"
+      ],
+      "problems": [
+        "My own busywork",
+        "Writing"
+      ],
+      "industry": [
+        "Remote Guyana"
+      ],
+      "who": [
+        "Me"
+      ]
+    },
+    {
+      "id": "client-timesheet",
+      "title": "A timesheet that fills itself in",
+      "kind": "repo",
+      "when": "2026",
+      "client": "Me",
+      "headline": "A small Mac app that tracks time per client and builds the weekly timesheet.",
+      "problem": "Rebuilding the week from memory every Friday.",
+      "did": [
+        "Tracks which browser profile, app and project is in use, and adds it up per client."
+      ],
+      "after": "The timesheet is ready on Friday.",
+      "tools": [
+        "Swift"
+      ],
+      "problems": [
+        "My own busywork"
+      ],
+      "industry": [
+        "Remote Guyana"
+      ],
+      "who": [
+        "Me"
+      ]
+    },
+    {
+      "id": "study-app",
+      "title": "An exam practice app for my daughter",
+      "kind": "repo",
+      "when": "2026",
+      "client": "Family",
+      "headline": "246 past exam papers turned into practice tests with marking and progress tracking.",
+      "problem": "Guyana's Grade 6 national exam has years of past papers, scattered as PDFs, many of them scans.",
+      "did": [
+        "Downloaded all 246 papers from the Ministry's site.",
+        "Turned them into a question bank.",
+        "Built timed practice papers, marking and progress tracking, with logins."
+      ],
+      "after": "She practises on real exam questions and we can see which topics need work.",
+      "result": "246 past papers",
+      "tools": [
+        "Next.js",
+        "Supabase",
+        "Claude",
+        "Python"
+      ],
+      "problems": [
+        "Data stuck in PDFs"
+      ],
+      "industry": [
+        "Education"
+      ],
+      "who": [
+        "Family"
+      ]
+    },
+    {
+      "id": "property-type-classifier",
+      "title": "Sorting property managers by type",
+      "kind": "work",
+      "when": "2026",
+      "client": "A vacation-rental management company",
+      "headline": "Sorted property-management companies into types so each list went to the right sales team.",
+      "problem": "Companies that manage homeowner associations, condo associations and vacation rentals look alike online but need different pitches.",
+      "did": [
+        "An AI check that reads each company's website and puts it in one bucket.",
+        "Fixed it when one resort group kept landing in the wrong bucket."
+      ],
+      "after": "Each team gets its own clean list.",
+      "tools": [
+        "Clay",
+        "Claygent"
+      ],
+      "problems": [
+        "Sorting good leads from bad",
+        "Right lead, right campaign"
+      ],
+      "industry": [
+        "Vacation rentals"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "str-permits",
+      "title": "Rental permit records as a lead list",
+      "kind": "work",
+      "when": "2026",
+      "client": "A vacation-rental management company",
+      "headline": "Merged short-term rental permit data from three cities into one list of registered owners.",
+      "problem": "Cities publish who holds a short-term rental permit, each in its own format.",
+      "did": [
+        "Pulled the data from each city and merged it into one list."
+      ],
+      "after": "A list of owners who are definitely running rentals.",
+      "tools": [
+        "Python",
+        "Google Sheets"
+      ],
+      "problems": [
+        "No list exists",
+        "Cleaning messy data"
+      ],
+      "industry": [
+        "Vacation rentals"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "str-cleaners-table",
+      "title": "Finding cleaning companies that serve rentals",
+      "kind": "work",
+      "when": "2026",
+      "client": "A vacation-rental management company",
+      "headline": "Three quick checks to find cleaning businesses that focus on short-term rentals.",
+      "problem": "Cleaners who turn over Airbnb-style rentals know every owner in town. They're hard to tell apart from regular cleaners.",
+      "did": [
+        "Check 1: is it a cleaning business?",
+        "Check 2: a company or one person?",
+        "Check 3: does it clearly serve short-term rentals, maybe, or not at all?"
+      ],
+      "after": "Each business comes out Qualified, Review or Disqualified.",
+      "tools": [
+        "Clay",
+        "Claygent",
+        "Openmart"
+      ],
+      "problems": [
+        "Sorting good leads from bad"
+      ],
+      "industry": [
+        "Vacation rentals"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "job-signals-sfdc",
+      "title": "Job changes into Salesforce, in the right order",
+      "kind": "work",
+      "when": "2025",
+      "client": "An AI marketing-tech company",
+      "headline": "Fixed a setup that was creating contacts with no company attached.",
+      "problem": "When a target person changed jobs, the system was supposed to add them and their new company to Salesforce. Everything ran at the same moment, so contacts often arrived before their company existed.",
+      "before": "Contacts with no company, companies with no contacts, and records that needed fixing by hand.",
+      "did": [
+        "Rebuilt it in two steps: a separate table creates new companies first.",
+        "Once the company exists, the contact is sent back and added."
+      ],
+      "after": "Records arrive complete.",
+      "why": "The tool has no \"wait\" option, so the order had to come from the design.",
+      "tools": [
+        "Clay",
+        "Salesforce"
+      ],
+      "problems": [
+        "Hiring as a buying signal",
+        "Tools not talking to each other"
+      ],
+      "industry": [
+        "Marketing tech"
+      ],
+      "who": [
+        "Sales ops"
+      ]
+    },
+    {
+      "id": "api-call-hunt",
+      "title": "The 120,000 mystery calls a day",
+      "kind": "work",
+      "when": "2025",
+      "client": "An AI marketing-tech company",
+      "headline": "Something was hitting the company's Salesforce about 120,000 times a day. Tracked down the likely cause.",
+      "problem": "Salesforce limits how many automated requests you get. Something was eating through them and nobody knew what.",
+      "did": [
+        "Went through the connected tools and narrowed it down to the data tables writing into Salesforce."
+      ],
+      "after": "A clear suspect to fix, and daily monitoring of those tables.",
+      "tools": [
+        "Salesforce",
+        "Clay"
+      ],
+      "problems": [
+        "Runaway tool costs",
+        "Tools not talking to each other"
+      ],
+      "industry": [
+        "Marketing tech"
+      ],
+      "who": [
+        "Sales ops"
+      ]
+    },
+    {
+      "id": "renewal-workflows",
+      "title": "Renewals that don't sneak up on anyone",
+      "kind": "work",
+      "when": "2025",
+      "client": "A healthcare AI company",
+      "headline": "CRM automations that flag upcoming renewals and business reviews ahead of time.",
+      "problem": "Renewal dates and review meetings were easy to miss.",
+      "did": [
+        "Built HubSpot workflows that create tasks and reminders as each date approaches."
+      ],
+      "after": "Account managers see renewals coming instead of finding them late.",
+      "tools": [
+        "HubSpot"
+      ],
+      "problems": [
+        "Renewals"
+      ],
+      "industry": [
+        "Healthcare"
+      ],
+      "who": [
+        "Account managers"
+      ]
+    },
+    {
+      "id": "evergreen-hospital-campaign",
+      "title": "Keeping a hospital campaign fed",
+      "kind": "work",
+      "when": "2026",
+      "client": "A healthcare AI company",
+      "headline": "Added about 500 new hospital contacts in a day, without re-contacting anyone.",
+      "problem": "An always-on email campaign to hospitals needs a steady supply of new contacts, and must never email a hospital twice.",
+      "did": [
+        "Pulled the hospital list from the CRM and removed those already contacted.",
+        "Found contacts for the rest.",
+        "Split new contacts across several campaigns so not everyone got the same emails."
+      ],
+      "after": "The campaign kept running with fresh contacts and varied messages.",
+      "result": "~500 contacts in a day",
+      "tools": [
+        "Clay",
+        "HubSpot"
+      ],
+      "problems": [
+        "Duplicates",
+        "Right lead, right campaign"
+      ],
+      "industry": [
+        "Healthcare"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "lookalikes",
+      "title": "More companies like your best customers",
+      "kind": "work",
+      "when": "2025",
+      "client": "A healthcare AI company",
+      "headline": "Took the accounts that worked and found more that look like them.",
+      "problem": "Once you know who buys, you want more of the same.",
+      "did": [
+        "Fed the best accounts into a lookalike search and cleaned up the results."
+      ],
+      "after": "A new target list that resembles proven buyers.",
+      "tools": [
+        "Ocean.io",
+        "Clay"
+      ],
+      "problems": [
+        "No list exists"
+      ],
+      "industry": [
+        "Healthcare"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "zoho-cleanup",
+      "title": "Cleaning up a CRM that grew sideways",
+      "kind": "work",
+      "when": "2025",
+      "client": "A B2B ad-tech company",
+      "headline": "Field-by-field audit, then merging and deleting the duplicates.",
+      "problem": "Years of imports and workarounds left duplicate contacts and fields nobody understood.",
+      "did": [
+        "Audited every field: who uses it and whether it's filled in.",
+        "Merged duplicate contacts and deleted the junk."
+      ],
+      "after": "Fewer duplicates and a CRM people can trust a bit more.",
+      "tools": [
+        "Zoho",
+        "Clay"
+      ],
+      "problems": [
+        "Messy CRM data",
+        "Duplicates"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Sales ops",
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "account-source-table",
+      "title": "Keeping a top-accounts list current",
+      "kind": "work",
+      "when": "2026",
+      "client": "A B2B ad-tech company",
+      "headline": "A target account list that updates itself, including who the team met at events.",
+      "problem": "Top-account lists go stale the week after someone builds them.",
+      "did": [
+        "Set CRM fields to update automatically.",
+        "Re-ran the data source, and pulled event attendance in from notes."
+      ],
+      "after": "Reps see current information and who they've already met.",
+      "tools": [
+        "Zoho",
+        "Clay",
+        "Notion"
+      ],
+      "problems": [
+        "Knowing where deals stand"
+      ],
+      "industry": [
+        "Ad tech"
+      ],
+      "who": [
+        "Account managers"
+      ]
+    },
+    {
+      "id": "lemlist-rebuild",
+      "title": "Rebuilding campaigns after the email tool went down",
+      "kind": "work",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "The email tool crashed for days mid-launch and campaigns were lost. Rebuilt them better.",
+      "problem": "Right after launch, the outreach tool went down for days and the client's campaigns disappeared.",
+      "did": [
+        "Rebuilt each campaign as a mix of 4 emails, LinkedIn touches and call reminders.",
+        "Connected it so every activity shows up in the CRM.",
+        "Asked the vendor for a refund for the downtime."
+      ],
+      "after": "Campaigns back up, with every touch visible in the CRM.",
+      "tools": [
+        "Lemlist",
+        "HubSpot"
+      ],
+      "problems": [
+        "Setting up campaigns"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "solvent-users",
+      "title": "Which manufacturers buy solvents?",
+      "kind": "work",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "Two AI checks turned a broad list into about 500 likely buyers, split by region.",
+      "problem": "The client sells solvents like IPA and acetone. Plenty of companies call themselves manufacturers; far fewer use solvents.",
+      "did": [
+        "AI check 1: does this company actually make things?",
+        "AI check 2: based on what they make, how likely are they to use solvents?"
+      ],
+      "after": "About 500 companies across 3 regions, ready for outreach.",
+      "result": "~500 companies",
+      "tools": [
+        "Clay",
+        "Claygent"
+      ],
+      "problems": [
+        "Sorting good leads from bad"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "dropoff-diagnostic",
+      "title": "Where did all the leads go?",
+      "kind": "work",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "A new list was losing most companies along the way. Found the step that was too strict.",
+      "problem": "A list for two new states came out much smaller than expected.",
+      "did": [
+        "Measured how many companies passed each check.",
+        "Found many had too little information online for the AI to decide, and the instructions were rejecting them.",
+        "Sent borderline examples to the client to confirm."
+      ],
+      "after": "A clear picture of what the filter was throwing away, and a decision on what to keep.",
+      "why": "Looking at pass rates per step instead of only the final count.",
+      "tools": [
+        "Clay"
+      ],
+      "problems": [
+        "Sorting good leads from bad",
+        "AI too strict or too loose"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "campaign-collision",
+      "title": "One company, two salespeople",
+      "kind": "work",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "Contacts from the same company were landing with two different reps. Found why, fixed it. 27 cases.",
+      "problem": "A prospect getting emails from two reps at the same company looks sloppy.",
+      "did": [
+        "Traced it to companies that share a website. The lookup grabbed whichever owner it found first.",
+        "Changed how owners are assigned."
+      ],
+      "after": "Each company has one rep.",
+      "result": "27 cases fixed",
+      "tools": [
+        "Clay",
+        "Lemlist"
+      ],
+      "problems": [
+        "Right lead, right campaign",
+        "Duplicates"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "hit-list-tracking",
+      "title": "Weekly call lists, tracked properly",
+      "kind": "work",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "A tracking system for a rep's weekly call list, a report by channel, and step-by-step guides.",
+      "problem": "Leads were slipping through because some work was tracked by hand.",
+      "did": [
+        "Built a tracker for each week's call list and a report showing which channel performs.",
+        "Audited the gap and found leads missing from the report.",
+        "Wrote step-by-step guides so the team runs it the same way."
+      ],
+      "after": "Numbers the team can trust, and a recommendation for the next campaign based on them.",
+      "tools": [
+        "HubSpot",
+        "Lemlist",
+        "Google Sheets"
+      ],
+      "problems": [
+        "Knowing where deals stand",
+        "Process"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Sales reps",
+        "Sales leaders"
+      ]
+    },
+    {
+      "id": "sds-master-list",
+      "title": "Tidying a product safety-sheet library",
+      "kind": "work",
+      "when": "2026",
+      "client": "A chemical distributor",
+      "headline": "Found about 95 duplicate product codes and 662 safety sheets not linked to any product.",
+      "problem": "Safety sheets need to match the right product. Many didn't.",
+      "did": [
+        "Reviewed the master list and found the duplicates and orphans.",
+        "Switched matching from chemical ID numbers to product names, which worked better here."
+      ],
+      "after": "A plan to link the missing sheets and clean the duplicates.",
+      "result": "662 unlinked sheets found",
+      "tools": [
+        "Python",
+        "Supabase"
+      ],
+      "problems": [
+        "Cleaning messy data",
+        "Duplicates"
+      ],
+      "industry": [
+        "Chemical distribution"
+      ],
+      "who": [
+        "Operations"
+      ]
+    },
+    {
+      "id": "insurance-list-filter",
+      "title": "300 leads down to the 80 worth calling",
+      "kind": "work",
+      "when": "2026",
+      "client": "A lead buyer in insurance and home improvement",
+      "headline": "AI filtering, a quick human review and a CRM check cut a list to the ones that fit.",
+      "problem": "A raw list of 300 insurance agencies, most of them not a fit.",
+      "did": [
+        "Filtered with AI, reviewed the rest by hand, and removed anyone already in the CRM.",
+        "Used an AI web agent to find the right contact."
+      ],
+      "after": "80 agencies with contacts.",
+      "result": "300 → 80",
+      "tools": [
+        "Clay",
+        "Close"
+      ],
+      "problems": [
+        "Sorting good leads from bad"
+      ],
+      "industry": [
+        "Insurance leads"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "trade-show-cards",
+      "title": "Business cards into the CRM",
+      "kind": "work",
+      "when": "2026",
+      "client": "A lead buyer in insurance and home improvement",
+      "headline": "Cards from a trade show, typed into the CRM so follow-up didn't depend on someone's jacket pocket.",
+      "problem": "Business cards from events tend to sit in a drawer.",
+      "did": [
+        "Entered them into the CRM as they came in."
+      ],
+      "after": "Every contact from the show was ready for follow-up.",
+      "tools": [
+        "Close"
+      ],
+      "problems": [
+        "Cleaning messy data"
+      ],
+      "industry": [
+        "Insurance leads"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "carrier-lists",
+      "title": "Transport companies that work with the military",
+      "kind": "work",
+      "when": "2026",
+      "client": "A campaign client",
+      "headline": "Researched bus, van and limo carriers serving the Department of Defense, plus movers, and loaded them for that week's campaign.",
+      "problem": "A niche market with no ready-made list.",
+      "did": [
+        "Researched the carriers, built the lists and loaded them into the outreach tool."
+      ],
+      "after": "A campaign live the same week.",
+      "tools": [
+        "Lemlist",
+        "Clay"
+      ],
+      "problems": [
+        "No list exists",
+        "Setting up campaigns"
+      ],
+      "industry": [
+        "Transport"
+      ],
+      "who": [
+        "Sales reps"
+      ]
+    },
+    {
+      "id": "job-board-signal",
+      "title": "Job ads that say \"we need your software\"",
+      "kind": "work",
+      "when": "2026",
+      "client": "A B2B ordering-software company",
+      "headline": "Searched 39 job boards for companies hiring people to type in orders by hand. About 120 companies.",
+      "problem": "The client's software takes orders automatically. A company hiring someone to retype orders from email, fax and PDF is describing that exact problem.",
+      "did": [
+        "Searched 39 job boards for that kind of role over the last 90 days.",
+        "Reviewed the results down to real fits."
+      ],
+      "after": "About 120 companies with a clear, current reason to talk.",
+      "why": "A job ad is a company describing its problem in its own words.",
+      "result": "39 job boards → ~120 companies",
+      "tools": [
+        "Apify",
+        "Clay"
+      ],
+      "problems": [
+        "Hiring as a buying signal"
+      ],
+      "industry": [
+        "B2B software"
+      ],
+      "who": [
+        "Founders"
+      ]
+    },
+    {
+      "id": "outbound-mapping",
+      "title": "Mapping a founder's outreach, then planning it",
+      "kind": "work",
+      "when": "2026",
+      "client": "A B2B ordering-software company",
+      "headline": "Wrote down how the founder's outreach actually worked, then built three campaigns for the next two months.",
+      "problem": "The founder was doing outreach without a clear picture of what was running where.",
+      "did": [
+        "Mapped the tools, lists and sequences in use, then planned three campaigns."
+      ],
+      "after": "A two-month plan the founder agreed with.",
+      "tools": [
+        "Lemlist",
+        "Clay"
+      ],
+      "problems": [
+        "Setting up campaigns"
+      ],
+      "industry": [
+        "B2B software"
+      ],
+      "who": [
+        "Founders"
+      ]
+    },
+    {
+      "id": "seo-articles",
+      "title": "Articles that don't read like AI",
+      "kind": "work",
+      "when": "2025",
+      "client": "A content and SEO client",
+      "headline": "Rewrote AI drafts so they read like a person wrote them, and set up backlink pages.",
+      "problem": "AI drafts were fast but sounded like AI.",
+      "did": [
+        "Edited each one into plain, human writing and set up the linking pages."
+      ],
+      "after": "Articles ready to publish.",
+      "tools": [
+        "Claude",
+        "Google Search Console"
+      ],
+      "problems": [
+        "Writing"
+      ],
+      "industry": [
+        "SEO"
+      ],
+      "who": [
+        "Marketing"
+      ]
+    },
+    {
+      "id": "reddit-personas",
+      "title": "Listening to Reddit for real problems",
+      "kind": "work",
+      "when": "2025",
+      "client": "Remote Guyana (my own work)",
+      "headline": "Watching threads where people describe the problems I fix. Mostly it tells me what to write about. Sometimes it's a lead.",
+      "problem": "Knowing what sales and ops people actually struggle with, in their own words.",
+      "did": [
+        "Set up monitoring of the relevant communities."
+      ],
+      "after": "A steady source of post ideas and the occasional conversation.",
+      "tools": [
+        "Reddit",
+        "Clearbox"
+      ],
+      "problems": [
+        "Writing",
+        "No list exists"
+      ],
+      "industry": [
+        "Remote Guyana"
+      ],
+      "who": [
+        "Me"
+      ]
+    },
+    {
+      "id": "clay-monitoring",
+      "title": "Watching the data tools so costs don't run away",
+      "kind": "work",
+      "when": "2025",
+      "client": "Clients' data tables",
+      "headline": "Daily checks on clients' data tables and credit spend.",
+      "problem": "Data tools charge per lookup, and one wrong setting can spend a month's budget in an hour. A teammate once spent about 5,000 credits testing 10 rows, because other columns kept running on everything.",
+      "did": [
+        "Daily checks for errors, stalls and unusual spending."
+      ],
+      "after": "Problems caught the same day. Lesson learned the expensive way.",
+      "result": "5,000 credits, once",
+      "tools": [
+        "Clay"
+      ],
+      "problems": [
+        "Runaway tool costs"
+      ],
+      "industry": [
+        "Remote Guyana"
+      ],
+      "who": [
+        "Sales ops"
+      ]
+    },
+    {
+      "id": "bpo-placements",
+      "title": "Placing Guyanese talent with US companies",
+      "kind": "work",
+      "when": "Ongoing",
+      "client": "US companies hiring through Remote Guyana",
+      "headline": "Started with 3 people for one client. Grew to 12, then 6 more in sales and data roles.",
+      "problem": "US companies need reliable people for ops, sales support and data work. Guyana has ambitious, tech-savvy people who want remote work.",
+      "did": [
+        "Found and placed people, starting with 3 for one client.",
+        "Managed them the simple way: humility and treating people right."
+      ],
+      "after": "18 people working with US companies.",
+      "result": "3 → 18 people",
+      "tools": [
+        "Upwork",
+        "Slack"
+      ],
+      "problems": [
+        "Hiring",
+        "Process"
+      ],
+      "industry": [
+        "Outsourcing"
+      ],
+      "who": [
+        "Founders",
+        "Operations"
+      ]
+    },
+    {
+      "id": "day-ai-rollouts",
+      "title": "AI on top of the CRM you already have",
+      "kind": "work",
+      "when": "2026",
+      "client": "Sales teams using HubSpot or Salesforce",
+      "headline": "Helping teams add an AI layer to their CRM instead of replacing it. I'm a Day AI partner, so weigh that.",
+      "problem": "Reps don't update the CRM, so leaders hold meetings to find out what's happening. Switching CRMs is a big, risky project.",
+      "did": [
+        "Set up Day AI alongside the existing CRM.",
+        "Started with a simple morning brief, then moved to harder tasks like follow-ups and account research."
+      ],
+      "after": "Fewer catch-up meetings and less manual updating, without ripping anything out.",
+      "tools": [
+        "Day AI",
+        "HubSpot",
+        "Salesforce"
+      ],
+      "problems": [
+        "Knowing where deals stand",
+        "AI assistants",
+        "Status meetings"
+      ],
+      "industry": [
+        "B2B software"
+      ],
+      "who": [
+        "Account managers",
+        "Sales leaders"
+      ]
+    }
+  ]
+}
